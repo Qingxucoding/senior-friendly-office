@@ -1,0 +1,113 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 senior-friendly-office contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>办公助手怎么说 · 长辈友好办公助手</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#173449;background:#f2f6f5;font:1.25rem/1.65 "Microsoft YaHei",sans-serif}
+main{max-width:55rem;padding:2rem 1.5rem;margin:auto}
+header{display:flex;align-items:center;gap:.7rem;color:#135c55;font-weight:bold}
+.icon{display:inline-grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:.65rem;background:#13675f;color:white}
+h1{font-size:clamp(1.8rem,4vw,2.3rem);line-height:1.35;margin:1.2rem 0 .5rem}
+p{margin:0 0 1rem}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:white;min-height:3.4rem;border:2px solid #aac1c5;border-radius:.7rem;padding:.4rem .7rem}
+button:hover{border-color:#13675f;background:#eaf6f2}
+button:focus-visible,textarea:focus-visible{outline:4px solid #af5c06;outline-offset:3px}
+#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+button[aria-pressed=true]{background:#def3ed;border-color:#086058;color:#08574e;font-weight:bold}
+button[aria-pressed=true]::before{content:"✓ ";font-weight:bold}
+section{background:white;border:1px solid #c7d7d7;border-radius:1rem;padding:1.35rem;margin:1.3rem 0}
+label{display:block;font-weight:bold;font-size:1.35rem}
+textarea{display:block;margin:.65rem 0 1rem;width:100%;min-height:5.6rem;background:#f5f8fa;padding:.65rem .9rem;border:1px solid #9eb4bf;border-radius:.5rem;resize:vertical;line-height:1.6}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}
+#copy{background:#086058;color:white;border-color:#086058;font-weight:bold;min-width:11rem}
+#copy:hover{background:#064e48}
+#state{flex:1 1 15rem;color:#164f49}
+footer{font-size:1.12rem;color:#334f60}
+footer p{margin-bottom:.65rem}
+@media(max-width:650px){main{padding:1rem}#choices{grid-template-columns:repeat(2,1fr)}section{padding:1rem}#copy{width:100%}textarea{min-height:8.7rem}}
+@media(max-width:350px){#choices{grid-template-columns:1fr}}
+@media print{body{background:white}main{padding:0}.row{display:none}textarea{border:none}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="icon" aria-hidden="true">文</span>长辈友好办公助手</header>
+<h1>您想让助手帮忙做什么？</h1>
+<p>选一项，复制下面的话，粘贴到已启用办公助手的聊天框里发送。</p>
+<div id="choices" role="group" aria-label="选择要办的事">
+<button aria-pressed="true" data-say="我还说不太清，请一次问我一件事。">还说不清</button>
+<button aria-pressed="false" data-say="帮我写一份通知，缺什么就一次问我一件事。">写个通知</button>
+<button aria-pressed="false" data-say="帮我写个申请，我说个大概，您帮我整理成文。">写个申请</button>
+<button aria-pressed="false" data-say="帮我把这份材料写得正式些，原意和数字别改。">改正式些</button>
+<button aria-pressed="false" data-say="帮我算算表里的数。要是有几种算法，先问问我想看哪种结果。">算表格</button>
+<button aria-pressed="false" data-say="帮我把这份材料排好，字大些，文字别改，给我一份方便打印的文件。">大字打印</button>
+</div>
+<section>
+<label for="phrase">把这句话发给助手</label>
+<textarea id="phrase" rows="3" readonly>请用长辈友好办公助手帮我。每次先跟我说说打算怎么做，等我点头再做。我还说不太清，请一次问我一件事。</textarea>
+<div class="row"><button id="copy">复制这句话</button><span id="state" role="status">您也可以在聊天里直接说自己的事。</span></div>
+</section>
+<footer>
+<p><b>不会发文件？</b> 可以先把几行内容粘贴到聊天里，或说说材料上写了什么。</p>
+<p><b>助手给了几个选项？</b> 回数字就能选。拿不准可以说“您建议怎么做？”</p>
+<p><b>助手问“可以开始吗？”</b> 看看文件选得对不对，原件留不留。都对就回“可以，就这样做”。</p>
+<p><b>想改一下？</b> 接着说“用刚才第一份，结尾别动”。想暂停就说“先停一下”。</p>
+</footer>
+</main>
+<script>
+const choices=document.querySelectorAll('#choices button');
+const phrase=document.getElementById('phrase');
+const statusLine=document.getElementById('state');
+const prefix='请用长辈友好办公助手帮我。每次先跟我说说打算怎么做，等我点头再做。';
+function fit(){phrase.style.height='auto';phrase.style.height=(phrase.scrollHeight+4)+'px'}
+choices.forEach(button=>button.addEventListener('click',()=>{
+  choices.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+  phrase.value=prefix+button.dataset.say;
+  fit();
+  statusLine.textContent='选好了，请点“复制这句话”。';
+}));
+document.getElementById('copy').addEventListener('click',async()=>{
+  const current=phrase.value;
+  let ok=false;
+  try{await navigator.clipboard.writeText(current);ok=true}
+  catch{
+    if(current!==phrase.value)return;
+    phrase.focus();
+    phrase.select();
+    try{ok=document.execCommand('copy')}catch{}
+  }
+  if(current===phrase.value)statusLine.textContent=ok?'已复制。请回到聊天框，粘贴后发送。':'文字已选中。请按 Ctrl+C 复制，再到聊天框粘贴。';
+});
+window.addEventListener('resize',fit);
+fit();
+</script>
+</body>
+</html>

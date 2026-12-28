@@ -1,0 +1,4 @@
+interface:
+  display_name: "长辈友好办公助手"
+  short_description: "用日常话问清需求，等您确认后再写材料、整理表格或调整版式"
+  default_prompt: "请用 $senior-friendly-office 帮我处理办公材料，一次问我一件事，等我确认后再做。"

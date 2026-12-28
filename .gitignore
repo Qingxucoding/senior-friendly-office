@@ -1,0 +1,14 @@
+/build/
+/trial/
+/.agents/
+/AGENTS.md
+.env
+.env.*
+__pycache__/
+*.py[cod]
+~$*
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
